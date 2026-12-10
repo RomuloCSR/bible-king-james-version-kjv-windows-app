@@ -1,0 +1,5 @@
+# Final file, screenshots and builds: they stay outside git
+release-1.0/
+windows/build/
+*.zip
+__pycache__/

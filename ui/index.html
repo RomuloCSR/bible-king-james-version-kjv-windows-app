@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- King James Bible (KJV) - Windows app 1.0: the only screen of the app (no internet).
+     Words on screen: the same as the KJV site (see the site's _docs/textos-en.md). Code: js/leitor.js. -->
+<html lang="en" data-cor="padrao" data-modo="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Holy Bible · King James Version (KJV) · v.12/26</title>
+<link rel="icon" type="image/png" href="imagens/icone.png">
+<link rel="stylesheet" href="css/estilo.css">
+<script src="js/tema.js"></script>
+</head>
+<body>
+<header class="topo">
+  <button type="button" class="inicio logo-botao" id="btnInicio" title="Home" aria-label="Home"><img class="logo" src="imagens/icone.png" width="44" height="44" alt=""></button>
+  <div class="info">
+    <h1 class="marca"><button type="button" class="inicio marca-botao" id="btnInicioTitulo" title="Home" aria-label="Home: Holy Bible · King James Version (KJV)">Holy Bible · King James Version (KJV)</button></h1>
+    <p class="edicao">Version 12/2026 · Public Domain</p>
+    <p class="onde" id="onde">Loading...</p>
+  </div>
+  <button type="button" class="icone" id="btnCor" title="Color: Original, Blue, Wine or Green" aria-label="Change the color (now: Original)"><span class="amostra" aria-hidden="true"></span></button>
+  <button type="button" class="icone" id="btnModo" title="Mode: light or dark" aria-label="Change the mode (now: light)">◐</button>
+  <button type="button" class="icone" id="btnSobre" title="About this Bible" aria-label="About this Bible"><span class="info-i" aria-hidden="true">i</span></button>
+</header>
+
+<nav class="seletores" aria-label="Choose the testament, book and chapter">
+  <button type="button" id="btnTestamento" title="Old Testament · New Testament">OT</button>
+  <button type="button" id="btnLivro" title="Choose the book">Book</button>
+  <button type="button" id="btnCapitulo" title="Choose the chapter">Ch. 1</button>
+</nav>
+
+<main id="leitura" tabindex="-1">
+  <div class="papel">
+    <h2 id="referencia" class="referencia"></h2>
+    <div id="texto" class="texto"></div>
+  </div>
+</main>
+
+<nav class="barra-baixo" aria-label="Chapters">
+  <button type="button" class="ant" id="btnAnt" title="Previous chapter (←)">‹ Prev.</button>
+  <button type="button" class="meio" id="btnMenor" title="Smaller text" aria-label="Smaller text">A−</button>
+  <button type="button" class="meio" id="btnMaior" title="Larger text" aria-label="Larger text">A+</button>
+  <button type="button" id="btnCopiar" title="Copy the chapter or the marked verses">Copy</button>
+  <button type="button" id="btnEnviar" title="Share the chapter or the marked verses">Share</button>
+  <button type="button" class="prox" id="btnProx" title="Next chapter (→)">Next ›</button>
+</nav>
+
+<!-- Books -->
+<div class="fundo" id="painelLivros" hidden>
+  <div class="painel" role="dialog" aria-modal="true" aria-labelledby="tituloLivros">
+    <div class="cab"><h2 id="tituloLivros">Choose the book</h2><button type="button" class="icone" data-fechar aria-label="Close">✕</button></div>
+    <div class="abas" id="abasLivros" role="group" aria-label="Testament">
+      <button type="button" id="abaAT" aria-pressed="true">Old Testament</button>
+      <button type="button" id="abaNT" aria-pressed="false">New Testament</button>
+    </div>
+    <div class="grade livros" id="gradeLivros"></div>
+  </div>
+</div>
+
+<!-- Chapters -->
+<div class="fundo" id="painelCaps" hidden>
+  <div class="painel" role="dialog" aria-modal="true" aria-labelledby="tituloCaps">
+    <div class="cab"><h2 id="tituloCaps">Chapters</h2><button type="button" class="icone" data-fechar aria-label="Close">✕</button></div>
+    <div class="grade caps" id="gradeCaps"></div>
+  </div>
+</div>
+
+<!-- About (same words as the About of the site, plus the app version) -->
+<div class="fundo" id="painelSobre" hidden>
+  <div class="painel estreito" role="dialog" aria-modal="true" aria-labelledby="tituloSobre">
+    <div class="cab"><h2 id="tituloSobre">About this Bible</h2><button type="button" class="icone" data-fechar aria-label="Close">✕</button></div>
+    <div class="sobre">
+      <p><b>Version 12/2026: this site and its apps were published in December 2026. The text is the King James Version (standardized 1769 text), unchanged. Public domain.</b></p>
+      <p><b>Holy Bible · King James Version (KJV)</b> – Version 12/2026 · Public Domain</p>
+      <h3>What it is</h3>
+      <p>The Holy Bible, King James Version (also called the Authorized Version), in the standardized text of 1769. The words are exactly those of the source file: nothing was changed.</p>
+      <p>Words in [square brackets] are words the translators added to make the English clear.</p>
+      <p>About the paragraph mark: in the old 1769 text, the sign ¶ (called a pilcrow) marked where a new paragraph begins. It is not part of the Scripture. Here it is shown as a small space above the verse.</p>
+      <p>The 66 books, 1,189 chapters and 31,102 verses. Free, with no ads and no sign-up. It works without internet.</p>
+      <h3>Where the text comes from</h3>
+      <p>The text comes from eBible.org: King James (Authorized) Version, public domain. <a href="https://ebible.org/find/details.php?id=eng-kjv2006" target="_blank" rel="noopener noreferrer">See the source on eBible.org</a></p>
+      <h3>Open project</h3>
+      <p><a href="https://github.com/RomuloCSR/bible-king-james-version-kjv-windows-app" target="_blank" rel="noopener noreferrer">github.com/RomuloCSR/bible-king-james-version-kjv-windows-app</a></p>
+      <p>Found an error? Please report it only on GitHub, in the <a href="https://github.com/RomuloCSR/bible-king-james-version-kjv-windows-app/issues" target="_blank" rel="noopener noreferrer">Issues</a> tab.</p>
+      <h3>Donations</h3>
+      <p>Voluntary donations to the ministry via PayPal: rocosari@gmail.com</p>
+      <p class="versao-app">App version 1.0 · text v.12/26<br>Read online: <a href="https://www.biblialivre.app.br/bible-king-james-version-kjv/" target="_blank" rel="noopener noreferrer">https://www.biblialivre.app.br/bible-king-james-version-kjv/</a></p>
+      <div class="acoes">
+        <a class="botao" href="https://github.com/RomuloCSR/bible-king-james-version-kjv-windows-app" target="_blank" rel="noopener noreferrer">Open GitHub</a>
+        <button type="button" class="contorno" data-fechar>Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<script src="dados/biblia.js"></script>
+<script src="js/leitor.js"></script>
+</body>
+</html>

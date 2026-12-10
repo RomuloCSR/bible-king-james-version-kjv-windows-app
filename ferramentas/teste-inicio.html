@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- Test only (testes.ps1), not part of the app. Opens Matthew 1, clicks the Bible icon and the title at the top
+     and checks that Home opens (the 66 books, Old and New Testament); Matthew 5 opens from Home.
+     Then it walks ALL 1,189 chapters with the Next button and checks the text SHOWN on screen:
+     every verse = "[n] " + the data of biblia.js, no "¶" on screen, and 2,970 paragraph spaces on the right verses.
+     (conferir_dados.py checks that biblia.js is identical to the VPL; together they check the whole chain.)
+     Also: Genesis 1:3 equal to the source and the GitHub link of this app in About. -->
+<html><head><meta charset="utf-8"></head><body>
+<iframe id="f" src="../ui/index.html?cap=40-1" style="width:412px;height:700px"></iframe>
+<pre id="r">running</pre>
+<script>
+var f = document.getElementById("f"), r = document.getElementById("r");
+f.onload = function () {
+  var d = f.contentDocument, w = f.contentWindow, res = [];
+  if (!d) { r.textContent = "FALHOU: no access to the reader"; return; }
+  function inicioAberto() {
+    var p = d.getElementById("painelLivros");
+    return !p.hidden && d.querySelectorAll("#gradeLivros button").length === 66 &&
+      d.querySelectorAll("#gradeLivros h3").length === 2 && d.getElementById("abasLivros").hidden;
+  }
+  var bt = d.getElementById("btnInicio");
+  res.push("ROTULO_" + (bt && bt.getAttribute("aria-label") === "Home" ? "OK" : "FALHOU"));
+  bt.click();
+  res.push("ICONE_" + (inicioAberto() ? "OK" : "FALHOU"));
+  d.querySelector("#painelLivros [data-fechar]").click();
+  d.getElementById("btnInicioTitulo").click();
+  res.push("TITULO_" + (inicioAberto() ? "OK" : "FALHOU"));
+  /* A book of the list opens its chapters; Matthew 5 opens the reading */
+  d.querySelectorAll("#gradeLivros button")[39].click();
+  d.querySelectorAll("#gradeCaps button")[4].click();
+  res.push("ABRIU_" + (d.getElementById("referencia").textContent === "Matthew 5" ? "OK" : "FALHOU"));
+  var L = w.BIBLIA.livros;
+  res.push("GN13_" + (L[0].c[0][2] === "And God said, Let there be light: and there was light." ? "OK" : "FALHOU"));
+
+  /* All chapters, as shown on screen */
+  d.getElementById("btnInicio").click();
+  d.querySelectorAll("#gradeLivros button")[0].click();
+  d.querySelectorAll("#gradeCaps button")[0].click();   /* Genesis 1 */
+  var caps = 0, versos = 0, pars = 0, erros = 0, simbolo = 0, primeiro = "";
+  for (var b = 0; b < L.length; b++) {
+    for (var c = 0; c < L[b].c.length; c++) {
+      var ps = d.querySelectorAll("#texto p[data-n]"), dados = L[b].c[c], marcas = L[b].p[c];
+      var esperadoRef = L[b].r + " " + (c + 1);
+      if (d.getElementById("referencia").textContent !== esperadoRef || ps.length !== dados.length) {
+        erros++; if (!primeiro) primeiro = esperadoRef;
+      }
+      for (var v = 0; v < ps.length; v++) {
+        versos++;
+        var t = ps[v].textContent;
+        if (t.indexOf("\u00b6") >= 0) simbolo++;
+        if (t !== "[" + (v + 1) + "] " + dados[v]) { erros++; if (!primeiro) primeiro = esperadoRef + ":" + (v + 1); }
+        var temPar = ps[v].classList.contains("paragrafo");
+        if (temPar) pars++;
+        if (temPar !== (marcas.indexOf(v + 1) >= 0)) { erros++; if (!primeiro) primeiro = esperadoRef + ":" + (v + 1) + " par"; }
+      }
+      caps++;
+      d.getElementById("btnProx").click();
+    }
+  }
+  var tela = caps === 1189 && versos === 31102 && pars === 2970 && erros === 0 && simbolo === 0;
+  res.push("TELA_" + (tela ? "OK" : "FALHOU") + " caps=" + caps + " versos=" + versos + " paragrafos=" + pars +
+    " simbolo=" + simbolo + " erros=" + erros + (primeiro ? " primeiro=" + encodeURIComponent(primeiro) : ""));
+  var gh = d.querySelector("#painelSobre a.botao").getAttribute("href");
+  res.push("GITHUB=" + encodeURIComponent(gh));
+  r.textContent = res.join(" ");
+};
+</script></body></html>

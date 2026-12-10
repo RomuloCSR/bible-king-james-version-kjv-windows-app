@@ -1,0 +1,67 @@
+vpl_code	name	folder	book_page	chapters	first_chapter
+GEN	Genesis	genesis/	book-of-genesis.html	50	genesis1.html
+EXO	Exodus	exodus/	book-of-exodus.html	40	exodus1.html
+LEV	Leviticus	leviticus/	book-of-leviticus.html	27	leviticus1.html
+NUM	Numbers	numbers/	book-of-numbers.html	36	numbers1.html
+DEU	Deuteronomy	deuteronomy/	book-of-deuteronomy.html	34	deuteronomy1.html
+JOS	Joshua	joshua/	book-of-joshua.html	24	joshua1.html
+JDG	Judges	judges/	book-of-judges.html	21	judges1.html
+RUT	Ruth	ruth/	book-of-ruth.html	4	ruth1.html
+1SA	1 Samuel	1-samuel/	book-of-1-samuel.html	31	1-samuel1.html
+2SA	2 Samuel	2-samuel/	book-of-2-samuel.html	24	2-samuel1.html
+1KI	1 Kings	1-kings/	book-of-1-kings.html	22	1-kings1.html
+2KI	2 Kings	2-kings/	book-of-2-kings.html	25	2-kings1.html
+1CH	1 Chronicles	1-chronicles/	book-of-1-chronicles.html	29	1-chronicles1.html
+2CH	2 Chronicles	2-chronicles/	book-of-2-chronicles.html	36	2-chronicles1.html
+EZR	Ezra	ezra/	book-of-ezra.html	10	ezra1.html
+NEH	Nehemiah	nehemiah/	book-of-nehemiah.html	13	nehemiah1.html
+EST	Esther	esther/	book-of-esther.html	10	esther1.html
+JOB	Job	job/	book-of-job.html	42	job1.html
+PSA	Psalms	psalms/	book-of-psalms.html	150	psalms1.html
+PRO	Proverbs	proverbs/	book-of-proverbs.html	31	proverbs1.html
+ECC	Ecclesiastes	ecclesiastes/	book-of-ecclesiastes.html	12	ecclesiastes1.html
+SOL	Song of Solomon	song-of-solomon/	book-of-song-of-solomon.html	8	song-of-solomon1.html
+ISA	Isaiah	isaiah/	book-of-isaiah.html	66	isaiah1.html
+JER	Jeremiah	jeremiah/	book-of-jeremiah.html	52	jeremiah1.html
+LAM	Lamentations	lamentations/	book-of-lamentations.html	5	lamentations1.html
+EZE	Ezekiel	ezekiel/	book-of-ezekiel.html	48	ezekiel1.html
+DAN	Daniel	daniel/	book-of-daniel.html	12	daniel1.html
+HOS	Hosea	hosea/	book-of-hosea.html	14	hosea1.html
+JOE	Joel	joel/	book-of-joel.html	3	joel1.html
+AMO	Amos	amos/	book-of-amos.html	9	amos1.html
+OBA	Obadiah	obadiah/	book-of-obadiah.html	1	obadiah1.html
+JON	Jonah	jonah/	book-of-jonah.html	4	jonah1.html
+MIC	Micah	micah/	book-of-micah.html	7	micah1.html
+NAH	Nahum	nahum/	book-of-nahum.html	3	nahum1.html
+HAB	Habakkuk	habakkuk/	book-of-habakkuk.html	3	habakkuk1.html
+ZEP	Zephaniah	zephaniah/	book-of-zephaniah.html	3	zephaniah1.html
+HAG	Haggai	haggai/	book-of-haggai.html	2	haggai1.html
+ZEC	Zechariah	zechariah/	book-of-zechariah.html	14	zechariah1.html
+MAL	Malachi	malachi/	book-of-malachi.html	4	malachi1.html
+MAT	Matthew	matthew/	book-of-matthew.html	28	matthew1.html
+MAR	Mark	mark/	book-of-mark.html	16	mark1.html
+LUK	Luke	luke/	book-of-luke.html	24	luke1.html
+JOH	John	john/	book-of-john.html	21	john1.html
+ACT	Acts	acts/	book-of-acts.html	28	acts1.html
+ROM	Romans	romans/	book-of-romans.html	16	romans1.html
+1CO	1 Corinthians	1-corinthians/	book-of-1-corinthians.html	16	1-corinthians1.html
+2CO	2 Corinthians	2-corinthians/	book-of-2-corinthians.html	13	2-corinthians1.html
+GAL	Galatians	galatians/	book-of-galatians.html	6	galatians1.html
+EPH	Ephesians	ephesians/	book-of-ephesians.html	6	ephesians1.html
+PHI	Philippians	philippians/	book-of-philippians.html	4	philippians1.html
+COL	Colossians	colossians/	book-of-colossians.html	4	colossians1.html
+1TH	1 Thessalonians	1-thessalonians/	book-of-1-thessalonians.html	5	1-thessalonians1.html
+2TH	2 Thessalonians	2-thessalonians/	book-of-2-thessalonians.html	3	2-thessalonians1.html
+1TI	1 Timothy	1-timothy/	book-of-1-timothy.html	6	1-timothy1.html
+2TI	2 Timothy	2-timothy/	book-of-2-timothy.html	4	2-timothy1.html
+TIT	Titus	titus/	book-of-titus.html	3	titus1.html
+PHM	Philemon	philemon/	book-of-philemon.html	1	philemon1.html
+HEB	Hebrews	hebrews/	book-of-hebrews.html	13	hebrews1.html
+JAM	James	james/	book-of-james.html	5	james1.html
+1PE	1 Peter	1-peter/	book-of-1-peter.html	5	1-peter1.html
+2PE	2 Peter	2-peter/	book-of-2-peter.html	3	2-peter1.html
+1JO	1 John	1-john/	book-of-1-john.html	5	1-john1.html
+2JO	2 John	2-john/	book-of-2-john.html	1	2-john1.html
+3JO	3 John	3-john/	book-of-3-john.html	1	3-john1.html
+JUD	Jude	jude/	book-of-jude.html	1	jude1.html
+REV	Revelation	revelation/	book-of-revelation.html	22	revelation1.html

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- Test only (testes.ps1), not part of the app: opens the reader, goes to Genesis 4 with Next, closes and
+     opens again, and checks that it remembered the last chapter (key kjv-app-pos = "1-4"). -->
+<html><head><meta charset="utf-8"></head><body>
+<iframe id="f" src="../ui/index.html" style="width:412px;height:700px"></iframe>
+<pre id="r">running</pre>
+<script>
+var f = document.getElementById("f"), passo = 0, r = document.getElementById("r");
+try { localStorage.removeItem("kjv-app-pos"); } catch (e) {}
+f.onload = function () {
+  var d = f.contentDocument;
+  if (!d) { r.textContent = "FALHOU: no access to the reader"; return; }
+  if (passo === 0) {
+    passo = 1;
+    d.getElementById("btnCapitulo").click();
+    var bts = d.querySelectorAll("#gradeCaps button");
+    bts[2].click(); /* Genesis 3 */
+    d.getElementById("btnProx").click(); /* Genesis 4 */
+    setTimeout(function () { f.contentWindow.location.reload(); }, 300);
+  } else {
+    var onde = d.getElementById("onde").textContent;
+    var chave = "";
+    try { chave = f.contentWindow.localStorage.getItem("kjv-app-pos") || ""; } catch (e) {}
+    r.textContent = (onde.indexOf("Genesis • Chapter 4") >= 0 && chave === "1-4" ? "LEMBROU_OK " : "LEMBROU_FALHOU ") + encodeURIComponent(onde);
+  }
+};
+</script></body></html>
